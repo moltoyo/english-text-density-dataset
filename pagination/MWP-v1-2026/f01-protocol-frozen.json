@@ -1,0 +1,72 @@
+{
+  "study_id": "MWP-v1-2026",
+  "title": "Words and Characters per Page in Controlled Layouts",
+  "status": "frozen_before_final_collection",
+  "frozen_date": "2026-11-09",
+  "question": "How many whitespace-delimited words and Unicode code-point characters fit on completed pages under explicitly fixed PDF layouts?",
+  "scope": "Descriptive results for the recorded renderer, fonts, synthetic fixtures and layouts; no universal document conversion.",
+  "renderer": {
+    "name": "ReportLab",
+    "version": "4.4.9",
+    "pdf_text_qa": "Poppler pdftotext 24.02.0",
+    "pdf_font_qa": "Poppler pdffonts 24.02.0",
+    "python": "3.12.14",
+    "os": "Linux 6.18.57 x86_64 glibc 2.39",
+    "locale": "ASCII-only English fixture content; Python UTF-8 JSON",
+    "hinting": "Not separately configurable or inferred; renderer/font combination is identified exactly. No browser or cross-platform equivalence claimed."
+  },
+  "papers": {
+    "A4": {"width_mm": 210, "height_mm": 297},
+    "Letter": {"width_in": 8.5, "height_in": 11}
+  },
+  "fonts": {
+    "dejavu_sans": {"family": "DejaVu Sans", "style": "Book", "version": "2.37", "sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"},
+    "dejavu_serif": {"family": "DejaVu Serif", "style": "Book", "version": "2.37", "sha256": "8f2c103bfa3fd5de71f1b92b18f21906b5a26871fb7e19a9a4c9af539c3cc7ab"}
+  },
+  "matrix": {
+    "paper": ["A4", "Letter"],
+    "font": ["dejavu_sans", "dejavu_serif"],
+    "font_size_pt": [11, 12],
+    "line_spacing_multiplier": [1.0, 1.15, 1.5, 2.0],
+    "margin_pt": 72,
+    "paragraph_gap_pt": 6,
+    "first_line_indent_pt": 0,
+    "hyphenation": false,
+    "alignment": "left",
+    "cases_per_fixture": 32,
+    "fixture_count": 2,
+    "total_cases": 64
+  },
+  "fixtures": {
+    "file": "fixtures.json",
+    "selection": ["balanced_method_prose", "mixed_word_length_prose"],
+    "source": "Moltoyo-original synthetic controlled text",
+    "words_each": 7200,
+    "paragraph_words": 80,
+    "final_status": "fixed before collection; never described as a real-world corpus"
+  },
+  "definitions": {
+    "word": "non-empty token separated by one or more Unicode whitespace characters; attached punctuation remains part of token",
+    "characters_with_spaces": "Unicode code points in normalized extracted page text, including single normalized ASCII spaces between tokens",
+    "characters_without_spaces": "same code points after removing normalized ASCII spaces",
+    "completed_page": "every rendered page except the final page of a fixture-layout case",
+    "partial_page": "the final rendered page, reported separately and excluded from completed-page summaries"
+  },
+  "qa_gates": [
+    "font files exist and SHA-256 matches frozen values",
+    "PDF inspection reports embedded TrueType subset and no substitute font",
+    "per-page Poppler extraction normalized to single spaces exactly equals assigned tokens",
+    "concatenated extracted pages exactly equal the complete fixture token stream",
+    "all page text hashes and PDF hashes recorded",
+    "two final executions produce identical JSON and CSV bytes",
+    "independent Node checker reproduces case counts and summary values"
+  ],
+  "exclusions": [
+    "pilot outputs",
+    "final partial pages from completed-page summary statistics",
+    "external corpora and previously published Moltoyo datasets",
+    "font binaries from public data projection",
+    "browser, Word, Google Docs, search-result or printer equivalence"
+  ],
+  "planned_outputs": ["measurements.csv", "measurements.json", "summary.csv", "summary.json", "manifest.json", "methodology.md", "data-dictionary.md", "README.md", "LICENSES.md", "article-draft.md", "kaggle-draft.md"]
+}

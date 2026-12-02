@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "language": "en",
+  "licence": "Moltoyo-original controlled fixtures; proposed public release under CC BY 4.0",
+  "word_rule": "A word is a non-empty token separated by one or more Unicode whitespace characters. Punctuation attached to a token remains part of that token.",
+  "fixtures": [
+    {
+      "id": "balanced_method_prose",
+      "description": "Medium-length methodological sentences with ordinary punctuation.",
+      "target_words": 7200,
+      "paragraph_words": 80,
+      "sentences": [
+        "Clear writing makes a useful tool easier to understand and verify.",
+        "A page estimate changes when paper size typography margins and spacing change.",
+        "This controlled fixture tests layout mechanics rather than everyday writing.",
+        "Each result belongs to one recorded configuration and one fixed text stream.",
+        "The study reports completed pages separately from the final partial page.",
+        "No single conversion can describe every document editor font or language.",
+        "Reproducible measurements require explicit files versions settings and checks.",
+        "The public dataset will contain derived counts and no restricted source text."
+      ]
+    },
+    {
+      "id": "mixed_word_length_prose",
+      "description": "Controlled contrast of short and long English words to expose line-wrap sensitivity.",
+      "target_words": 7200,
+      "paragraph_words": 80,
+      "sentences": [
+        "We set the page and font so each test can run the same way.",
+        "Compact words sit beside characteristically elongated terminology in this deliberately constructed sentence.",
+        "A short line can still hold many words when most terms are brief.",
+        "Internationalization reproducibility and misinterpretation occupy noticeably different horizontal space.",
+        "The mix is fixed in advance and does not imitate a population of real documents.",
+        "Every completed page keeps its own word character line and text hash record.",
+        "Small words shift wrapping while exceptionally long expressions reduce the remaining line capacity.",
+        "This second fixture measures sensitivity and never claims genre representativeness."
+      ]
+    }
+  ],
+  "edge_cases_not_in_final_fixtures": [
+    "can't well-being 32.3",
+    "multiple   spaces and a non-breaking space",
+    "emoji and decomposed accents are out of scope for this English ASCII fixture study"
+  ]
+}

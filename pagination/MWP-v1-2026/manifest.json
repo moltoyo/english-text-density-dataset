@@ -1,0 +1,16 @@
+{
+  "study_id": "MWP-v1-2026",
+  "status": "private_final_collection_complete",
+  "protocol_sha256": "8a8a1a5312e610e42dc203aac7d01ca50f6b2ec3487eb7e6039c6e89a98fa7ee",
+  "fixtures_sha256": "7e80a2449c0438009d1116726ba579d90de1c5e80c8174e719407142d1584077",
+  "case_count": 64,
+  "page_count": 1181,
+  "complete_page_count": 1117,
+  "partial_page_count": 64,
+  "output_sha256": {
+    "measurements.json": "8d6886ff7041cbb1d3a210a2dd6384fe857b7c0e3d7586c30e4d7868490a92cb",
+    "measurements.csv": "2c4b2634d3d21275e25f85da67572540c9db7ce602297470490599d51f4729b0",
+    "summary.json": "4966d11cea9545d21e8cd6db2240e598c304d076ce94cf61ba7da81c9663fdb7",
+    "summary.csv": "f58c194b26c3dba0b0ceef7f908f77249d511edaedcd9336fecd4ea4bd532eff"
+  }
+}
